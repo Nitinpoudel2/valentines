@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💝 A Special Question 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 2rem;
+            animation: sway 3s ease-in-out infinite;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes sway {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(5px, -3px) rotate(5deg);
+            }
+            50% {
+                transform: translate(-3px, 5px) rotate(-3deg);
+            }
+            75% {
+                transform: translate(-5px, -2px) rotate(-5deg);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #FF1493;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #yesBtn {
+            background: #FF69B4;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            background: #FF1493;
+            transform: scale(1.05);
+        }
+
+        #noBtn {
+            background: #DDA0DD;
+            color: white;
+            position: relative;
+        }
+
+        .success-screen {
+            display: none;
+        }
+
+        .success-screen.active {
+            display: block;
+        }
+
+        .message {
+            color: #FF1493;
+            margin: 15px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .message-1 {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .message-2, .message-3 {
+            font-size: 1.3rem;
+            margin-top: 10px;
+        }
+
+        .cat-container {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .cat-gif {
+            width: 300px;
+            height: 300px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .hearts {
+            font-size: 2rem;
+            margin-top: 20px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+                width: 90%;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            button {
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+
+            .message-1 {
+                font-size: 1.4rem;
+            }
+
+            .message-2, .message-3 {
+                font-size: 1.1rem;
+            }
+
+            .cat-gif {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Flowers will be added here by JavaScript -->
+
+    <div class="container" id="questionScreen">
+        <h1>Will you be my Valentine? 💕</h1>
+        <div class="button-container">
+            <button id="yesBtn">Yes! 💖</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div class="container success-screen" id="successScreen">
+        <div class="message message-1">Thank you for everything baby. 💕</div>
+        <div class="message message-2">Thank you for loving me and my flaws.</div>
+        <div class="message message-3">I promise to love you more than you love me. 💖</div>
+        
+        <div class="cat-container">
+            <!-- 
+            ============================================================
+            YOUR CUSTOM DANCING CAT GIF
+            ============================================================
+            OPTION 1: Upload the GIF file to the same hosting (RECOMMENDED)
+            1. Upload BOTH this HTML file AND "dancing-cat.gif" to your hosting
+            2. Make sure they're in the same folder
+            3. Use: <img src="dancing-cat.gif" class="cat-gif" alt="Dancing cat">
+            
+            OPTION 2: Use an image hosting service
+            1. Upload your "dancing-cat.gif" to Imgur (https://imgur.com)
+            2. Get the direct image URL (must end with .gif)
+            3. Replace the URL below with your Imgur URL
+            ============================================================
+            -->
+            <!-- CURRENT: Using the local file - make sure to upload dancing-cat.gif too! -->
+            <img src="dancing-cat.gif" class="cat-gif" alt="Dancing cat">
+        </div>
+        
+        <div class="hearts">💖 💕 💗 💓 💝 🌸 🌺 🌹</div>
+    </div>
+
+    <script>
+        // Create animated flowers
+        const flowerEmojis = ["🌸", "🌺", "🌹", "🌷", "🌼", "💐"];
+        const flowerPositions = [
+            // Corners
+            {x: 5, y: 10}, {x: 90, y: 10}, {x: 5, y: 85}, {x: 90, y: 85},
+            // Top and bottom
+            {x: 15, y: 5}, {x: 85, y: 5}, {x: 50, y: 5},
+            {x: 15, y: 90}, {x: 85, y: 90}, {x: 50, y: 90},
+            // Sides
+            {x: 5, y: 50}, {x: 95, y: 50},
+            // Additional decorative
+            {x: 20, y: 20}, {x: 80, y: 20}, {x: 20, y: 80}, {x: 80, y: 80},
+            {x: 30, y: 15}, {x: 70, y: 15}, {x: 30, y: 85}, {x: 70, y: 85}
+        ];
+
+        flowerPositions.forEach(pos => {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.textContent = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+            flower.style.left = pos.x + '%';
+            flower.style.top = pos.y + '%';
+            flower.style.animationDelay = Math.random() * 2 + 's';
+            flower.style.fontSize = (Math.random() * 1.5 + 1.5) + 'rem';
+            document.body.appendChild(flower);
+        });
+
+        // Button interactions
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionScreen = document.getElementById('questionScreen');
+        const successScreen = document.getElementById('successScreen');
+
+        let yesBtnSize = 1.2; // Initial font size in rem
+        let noBtnAttempts = 0;
+
+        // Make "No" button run away on hover
+        noBtn.addEventListener('mouseenter', () => {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 100;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 100;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            // Make Yes button bigger
+            noBtnAttempts++;
+            yesBtnSize += 0.15;
+            yesBtn.style.fontSize = yesBtnSize + 'rem';
+            yesBtn.style.padding = (15 + noBtnAttempts * 2) + 'px ' + (30 + noBtnAttempts * 3) + 'px';
+        });
+
+        // Yes button click - show success screen
+        yesBtn.addEventListener('click', () => {
+            questionScreen.style.display = 'none';
+            successScreen.classList.add('active');
+            
+            // Add more flowers for celebration
+            for (let i = 0; i < 30; i++) {
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+                flower.textContent = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+                flower.style.left = Math.random() * 100 + '%';
+                flower.style.top = Math.random() * 100 + '%';
+                flower.style.animationDelay = Math.random() * 2 + 's';
+                flower.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                document.body.appendChild(flower);
+            }
+            
+            // Add confetti effect
+            createConfetti();
+        });
+
+        // Confetti effect
+        function createConfetti() {
+            const hearts = ['💕', '💖', '💗', '💓', '💝', '💘'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'flower';
+                    confetti.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-50px';
+                    confetti.style.fontSize = '1.5rem';
+                    document.body.appendChild(confetti);
+                    
+                    // Animate falling
+                    let pos = -50;
+                    const fall = setInterval(() => {
+                        pos += 5;
+                        confetti.style.top = pos + 'px';
+                        if (pos > window.innerHeight) {
+                            clearInterval(fall);
+                            confetti.remove();
+                        }
+                    }, 50);
+                }, i * 100);
+            }
+        }
+
+        // Prevent "No" button from being clicked on mobile
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            const maxX = window.innerWidth - noBtn.offsetWidth - 50;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 50;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            noBtnAttempts++;
+            yesBtnSize += 0.15;
+            yesBtn.style.fontSize = yesBtnSize + 'rem';
+            yesBtn.style.padding = (15 + noBtnAttempts * 2) + 'px ' + (30 + noBtnAttempts * 3) + 'px';
+        });
+    </script>
+</body>
+</html>
